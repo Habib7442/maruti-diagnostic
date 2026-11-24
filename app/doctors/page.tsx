@@ -81,7 +81,7 @@ export default function DoctorsPage() {
             fallback={
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {DOCTORS.map((doctor) => (
-                  <DoctorCard key={doctor.id} doctor={doctor} />
+                  <DoctorCard key={doctor.id} doctor={doctor} showPoster />
                 ))}
               </div>
             }

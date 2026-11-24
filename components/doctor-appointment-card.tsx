@@ -14,7 +14,7 @@ export function DoctorAppointmentCard({ doctor }: DoctorAppointmentCardProps) {
   );
 
   return (
-    <aside className="bg-surface border border-line rounded-2xl p-6 sm:p-7 shadow-xs sticky top-24">
+    <aside className="bg-surface border border-line rounded-2xl p-6 sm:p-7 shadow-xs">
       <div className="flex items-center justify-between pb-4 border-b border-line">
         <span className="text-sm font-semibold text-ink">Chamber details</span>
         <span

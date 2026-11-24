@@ -65,7 +65,11 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${hankenGrotesk.variable} antialiased selection:bg-red/10 selection:text-red`}
     >
-      <body className="min-h-screen bg-paper text-ink font-sans flex flex-col pb-16 md:pb-0">
+      {/* Browser extensions (e.g. Testim, Grammarly) add attributes to <body> before hydration. */}
+      <body
+        className="min-h-screen bg-paper text-ink font-sans flex flex-col pb-16 md:pb-0"
+        suppressHydrationWarning
+      >
         <JsonLd data={[clinicSchema(), websiteSchema()]} />
         <Header />
         <main className="flex-1">{children}</main>

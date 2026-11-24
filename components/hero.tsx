@@ -1,8 +1,21 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Phone, Calendar, CheckCircle2, MapPin, Stethoscope } from "lucide-react";
 import { CENTRE_INFO } from "@/data/centre";
 import { DAILY_DOCTOR_COUNT, DOCTORS } from "@/data/doctors";
+import {
+  DoctorPosterStack,
+  type PosterStackDoctor,
+} from "@/components/doctor-poster-stack";
+
+/** Rotation pool: doctors with a poster, in display order, capped at 6. */
+const posterDoctors: PosterStackDoctor[] = DOCTORS.filter((d) => d.posterUrl)
+  .slice(0, 6)
+  .map((d) => ({
+    slug: d.slug,
+    name: d.name,
+    specialty: d.specialty,
+    posterUrl: d.posterUrl as string,
+  }));
 
 export function Hero() {
   const serviceChips = [
@@ -71,83 +84,49 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Clean Editorial Visual & Service Tags */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Main Visual Card */}
-              <div className="relative rounded-2xl overflow-hidden bg-surface border border-line p-2.5 shadow-sm">
-                <div className="relative aspect-4/3 w-full rounded-xl overflow-hidden bg-clay/40">
-                  <Image
-                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1200&auto=format&fit=crop"
-                    alt="A doctor consulting a patient"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 500px"
-                    className="object-cover object-center"
-                    priority
-                  />
-                  {/* Subtle gradient scrim */}
-                  <div className="absolute inset-0 bg-linear-to-t from-ink/60 via-transparent to-transparent"></div>
+          {/* Right Column: auto-rotating doctor poster stack (top padding leaves room for the cards peeking behind) */}
+          <div className="lg:col-span-5 relative pt-10 xl:pt-12">
+            <DoctorPosterStack doctors={posterDoctors} />
+          </div>
+        </div>
 
-                  {/* On-image caption badge */}
-                  <div className="absolute bottom-3 left-3 right-3 text-white flex items-center justify-between">
-                    <div className="text-xs sm:text-sm font-medium">
-                      Daily Doctor Chambers & Diagnostics
-                    </div>
-                    <span className="text-[11px] bg-ink/70 backdrop-blur-xs px-2 py-0.5 rounded-full border border-white/20">
-                      Opp. SMCH
-                    </span>
-                  </div>
-                </div>
+        {/* Full-width strip under the hero: services row + location */}
+        <div className="mt-10 lg:mt-12 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+          <nav
+            aria-label="Services and chambers"
+            className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+          >
+            {serviceChips.map((chip) => (
+              <Link
+                key={chip.name}
+                href={chip.href}
+                className="inline-flex items-center shrink-0 whitespace-nowrap min-h-10 px-3.5 rounded-full text-sm font-medium bg-surface hover:bg-red hover:text-white border border-line text-ink transition-colors"
+              >
+                {chip.name}
+              </Link>
+            ))}
+          </nav>
 
-                {/* Floating Service Chips inside the card frame */}
-                <div className="pt-3 pb-1 px-1">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-ink-soft">
-                      Services and chambers
-                    </span>
-                    <Link
-                      href="/tests"
-                      className="text-xs font-semibold text-blue hover:underline inline-flex items-center min-h-12 px-1"
-                    >
-                      View all
-                    </Link>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {serviceChips.map((chip) => (
-                      <Link
-                        key={chip.name}
-                        href={chip.href}
-                        className="inline-flex items-center min-h-10 px-3.5 rounded-full text-sm font-medium bg-paper hover:bg-red hover:text-white border border-line text-ink transition-colors"
-                      >
-                        {chip.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+          {/* Landmark & location mini-card */}
+          <div className="lg:w-[380px] shrink-0 p-3.5 rounded-xl bg-surface border border-line flex items-start gap-3 shadow-xs">
+            <div className="w-9 h-9 rounded-lg bg-clay/50 flex items-center justify-center text-red shrink-0 mt-0.5">
+              <MapPin className="w-4 h-4 stroke-[2]" />
+            </div>
+            <div className="flex-1 text-xs">
+              <div className="font-semibold text-ink text-sm">
+                SMCH Point, Ghungoor, Silchar
               </div>
-
-              {/* Inset Landmark & Location Mini-Card */}
-              <div className="mt-3 p-3.5 rounded-xl bg-surface border border-line flex items-start gap-3 shadow-xs">
-                <div className="w-9 h-9 rounded-lg bg-clay/50 flex items-center justify-center text-red shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4 stroke-[2]" />
-                </div>
-                <div className="flex-1 text-xs">
-                  <div className="font-semibold text-ink text-sm">
-                    SMCH Point, Ghungoor, Silchar
-                  </div>
-                  <div className="text-ink-soft leading-relaxed">
-                    Opposite SMCH main gate, behind Maruti Medical
-                  </div>
-                  <a
-                    href={CENTRE_INFO.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-10 font-semibold text-blue hover:underline"
-                  >
-                    View on Google Maps
-                  </a>
-                </div>
+              <div className="text-ink-soft leading-relaxed">
+                Opposite SMCH main gate, behind Maruti Medical
               </div>
+              <a
+                href={CENTRE_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-10 font-semibold text-blue hover:underline"
+              >
+                View on Google Maps
+              </a>
             </div>
           </div>
         </div>

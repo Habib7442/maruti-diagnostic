@@ -27,9 +27,15 @@ export interface Doctor {
   type: "daily" | "visiting";
   bio: string;
   conditionsTreated: string[];
-  photoUrl?: string;
+  /** Square head-and-shoulders image at /doctors/<slug>/portrait.jpg (or .png cut-out). Falls back to the initials badge. */
+  portraitUrl?: string;
+  /** Information poster JPG at /doctors/<slug>/poster.jpg, sized DOCTOR_POSTER_SIZE. */
+  posterUrl?: string;
   displayOrder: number;
 }
+
+/** All posters share one template; next/image and og:image use these dimensions. */
+export const DOCTOR_POSTER_SIZE = { width: 1092, height: 1440 } as const;
 
 const DOCTOR_RECORDS: Doctor[] = [
   // --- Daily chamber (owner's chamber board) ---
@@ -51,6 +57,8 @@ const DOCTOR_RECORDS: Doctor[] = [
       "Sleep problems and insomnia",
       "Memory and behaviour changes",
     ],
+    portraitUrl: "/doctors/dr-surajit-kr-sen-neuro-psychiatrist-silchar/portrait.jpg",
+    posterUrl: "/doctors/dr-surajit-kr-sen-neuro-psychiatrist-silchar/poster.jpg",
     displayOrder: 6,
   },
   {
@@ -281,6 +289,8 @@ const DOCTOR_RECORDS: Doctor[] = [
       "High cholesterol",
       "High blood pressure",
     ],
+    portraitUrl: "/doctors/dr-ayan-purkayastha-medicine-diabetes-silchar/portrait.jpg",
+    posterUrl: "/doctors/dr-ayan-purkayastha-medicine-diabetes-silchar/poster.jpg",
     displayOrder: 1,
   },
   {
@@ -300,6 +310,8 @@ const DOCTOR_RECORDS: Doctor[] = [
       "Piles and fissure",
       "Abdominal surgical opinions",
     ],
+    portraitUrl: "/doctors/dr-sauradeep-sarkar-general-laparoscopic-surgeon-silchar/portrait.jpg",
+    posterUrl: "/doctors/dr-sauradeep-sarkar-general-laparoscopic-surgeon-silchar/poster.jpg",
     displayOrder: 2,
   },
   {
@@ -319,6 +331,8 @@ const DOCTOR_RECORDS: Doctor[] = [
       "Deviated nasal septum",
       "Throat and voice problems",
     ],
+    portraitUrl: "/doctors/dr-bagdatta-paul-ent-surgeon-silchar/portrait.jpg",
+    posterUrl: "/doctors/dr-bagdatta-paul-ent-surgeon-silchar/poster.jpg",
     displayOrder: 3,
   },
   {
@@ -345,6 +359,8 @@ const DOCTOR_RECORDS: Doctor[] = [
       "Irritable bowel and indigestion",
       "Diabetes",
     ],
+    portraitUrl: "/doctors/dr-siddhartha-k-dutta-medicine-gastroenterology-silchar/portrait.jpg",
+    posterUrl: "/doctors/dr-siddhartha-k-dutta-medicine-gastroenterology-silchar/poster.jpg",
     displayOrder: 4,
   },
   {
@@ -430,4 +446,12 @@ export function getDoctorInitials(name: string): string {
     .join("")
     .slice(0, 2)
     .toUpperCase();
+}
+
+export function getDoctorPortraitAlt(doctor: Doctor): string {
+  return `${doctor.name}, ${doctor.specialty} at Maruti Diagnostic Centre, Silchar`;
+}
+
+export function getDoctorPosterAlt(doctor: Doctor): string {
+  return `Information poster for ${doctor.name}, ${doctor.specialty}, at Maruti Diagnostic Centre, Silchar`;
 }

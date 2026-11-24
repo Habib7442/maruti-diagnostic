@@ -17,8 +17,10 @@ import {
   getDoctorBySlug,
   getAllDoctorSlugs,
   getDoctorInitials,
+  getDoctorPortraitAlt,
   getRelatedDoctors,
 } from "@/data/doctors";
+import { DoctorPosterCard } from "@/components/doctor-poster-card";
 import { getDoctorFaqs } from "@/data/faqs";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
@@ -121,14 +123,15 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
             <div className="flex flex-col md:flex-row md:items-center gap-6 lg:gap-8">
               {/* Doctor Avatar Portrait */}
               <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shrink-0 border-2 border-line bg-paper shadow-xs">
-                {doctor.photoUrl ? (
+                {doctor.portraitUrl ? (
                   <Image
-                    src={doctor.photoUrl}
-                    alt={doctor.name}
+                    src={doctor.portraitUrl}
+                    alt={getDoctorPortraitAlt(doctor)}
                     width={128}
                     height={128}
-                    priority
-                    className="object-cover w-full h-full"
+                    quality={80}
+                    preload
+                    className="object-cover object-top w-full h-full"
                   />
                 ) : (
                   <div
@@ -337,8 +340,9 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
             </div>
 
             {/* Sticky Appointment & Booking Sidebar (4 Cols) */}
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 space-y-8">
               <DoctorAppointmentCard doctor={doctor} />
+              <DoctorPosterCard doctor={doctor} />
             </div>
           </div>
 

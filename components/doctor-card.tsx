@@ -1,13 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Clock, IndianRupee, UserCheck } from "lucide-react";
-import { type Doctor, getDoctorInitials } from "@/data/doctors";
+import {
+  type Doctor,
+  getDoctorInitials,
+  getDoctorPortraitAlt,
+} from "@/data/doctors";
+import { DoctorPosterLightbox } from "@/components/doctor-poster-lightbox";
 
 interface DoctorCardProps {
   doctor: Doctor;
+  /** Directory page only: adds a "Poster" lightbox link for doctors with a poster. */
+  showPoster?: boolean;
 }
 
-export function DoctorCard({ doctor }: DoctorCardProps) {
+export function DoctorCard({ doctor, showPoster = false }: DoctorCardProps) {
   const profileHref = `/doctors/${doctor.slug}`;
 
   return (
@@ -15,14 +22,15 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
       <div>
         {/* Top Header: Avatar + Identity */}
         <div className="flex items-start gap-4 mb-4">
-          {doctor.photoUrl ? (
+          {doctor.portraitUrl ? (
             <div className="relative w-14 h-14 rounded-full overflow-hidden shrink-0 border border-line bg-paper">
               <Image
-                src={doctor.photoUrl}
-                alt={doctor.name}
+                src={doctor.portraitUrl}
+                alt={getDoctorPortraitAlt(doctor)}
                 width={56}
                 height={56}
-                className="object-cover w-full h-full"
+                quality={80}
+                className="object-cover object-top w-full h-full"
               />
             </div>
           ) : (
@@ -81,12 +89,17 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
 
       {/* Action Footer */}
       <div className="pt-3 border-t border-line/70 flex items-center justify-between gap-3 mt-auto">
-        <Link
-          href={profileHref}
-          className="inline-flex items-center min-h-12 text-sm font-medium text-ink hover:text-red transition-colors focus-visible:outline-2 focus-visible:outline-blue rounded-xs"
-        >
-          Profile and timings
-        </Link>
+        <div className="flex items-center gap-3 min-w-0">
+          <Link
+            href={profileHref}
+            className="inline-flex items-center min-h-12 text-sm font-medium text-ink hover:text-red transition-colors focus-visible:outline-2 focus-visible:outline-blue rounded-xs"
+          >
+            Profile and timings
+          </Link>
+          {showPoster && doctor.posterUrl && (
+            <DoctorPosterLightbox doctor={doctor} />
+          )}
+        </div>
 
         <Link
           href={`/booking?doctor=${doctor.slug}`}

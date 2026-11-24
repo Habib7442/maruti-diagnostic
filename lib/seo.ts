@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { CENTRE_INFO } from "@/data/centre";
-import type { Doctor } from "@/data/doctors";
+import {
+  type Doctor,
+  DOCTOR_POSTER_SIZE,
+  getDoctorPosterAlt,
+} from "@/data/doctors";
 import type { MedicalTest } from "@/data/tests";
 
 const FALLBACK_SITE_URL = "https://marutidiagnostic.com";
@@ -129,6 +133,15 @@ export function doctorMetadata(doctor: Doctor): Metadata {
     description,
     path: `/doctors/${doctor.slug}`,
     type: "profile",
+    ...(doctor.posterUrl
+      ? {
+          image: {
+            url: doctor.posterUrl,
+            ...DOCTOR_POSTER_SIZE,
+            alt: getDoctorPosterAlt(doctor),
+          },
+        }
+      : {}),
   });
 }
 
