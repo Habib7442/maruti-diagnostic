@@ -7,7 +7,8 @@ import {
 } from "@/data/doctors";
 import type { MedicalTest } from "@/data/tests";
 
-const FALLBACK_SITE_URL = "https://marutidiagnostic.com";
+/** Live site. Drives canonicals, Open Graph, sitemap, robots, JSON-LD and llms.txt. Override with NEXT_PUBLIC_SITE_URL. */
+const FALLBACK_SITE_URL = "https://marutidiagnostic.vercel.app";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || FALLBACK_SITE_URL
