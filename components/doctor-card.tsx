@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, IndianRupee, UserCheck } from "lucide-react";
+import { UserCheck } from "lucide-react";
 import {
   type Doctor,
   getDoctorInitials,
@@ -66,21 +66,6 @@ export function DoctorCard({ doctor, showPoster = false }: DoctorCardProps) {
           {doctor.qualifications.join(", ")}
         </p>
 
-        {/* Timing & Fee Strip */}
-        <div className="pt-3 border-t border-line/70 flex items-center justify-between text-xs text-ink mb-4">
-          <div className="flex items-center gap-1.5 text-ink-soft">
-            <Clock className="w-3.5 h-3.5 text-ink-soft shrink-0" />
-            <span className="font-medium text-ink">{doctor.chamberTiming}</span>
-          </div>
-
-          {doctor.fee && (
-            <div className="flex items-center gap-0.5 font-semibold text-ink bg-paper px-2 py-0.5 rounded-md border border-line/60">
-              <IndianRupee className="w-3 h-3 text-ink-soft" />
-              <span>{doctor.fee}</span>
-            </div>
-          )}
-        </div>
-
         {/* Short Bio snippet */}
         <p className="text-xs text-ink-soft/90 line-clamp-2 leading-relaxed mb-4">
           {doctor.bio}
@@ -94,7 +79,7 @@ export function DoctorCard({ doctor, showPoster = false }: DoctorCardProps) {
             href={profileHref}
             className="inline-flex items-center min-h-12 text-sm font-medium text-ink hover:text-red transition-colors focus-visible:outline-2 focus-visible:outline-blue rounded-xs"
           >
-            Profile and timings
+            View profile
           </Link>
           {showPoster && doctor.posterUrl && (
             <DoctorPosterLightbox doctor={doctor} />

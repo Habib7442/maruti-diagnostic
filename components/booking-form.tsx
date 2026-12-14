@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import {
   Calendar,
-  Clock,
   Phone,
   CheckCircle2,
   AlertCircle,
@@ -317,27 +316,10 @@ export function BookingForm({
               >
                 {DOCTORS.map((doc) => (
                   <option key={doc.id} value={doc.id}>
-                    {doc.name}, {doc.specialty} ({doc.chamberTiming})
+                    {doc.name}, {doc.specialty}
                   </option>
                 ))}
               </select>
-
-              {selectedDoctor && (
-                <div className="p-3 bg-paper/60 rounded-xl border border-line/70 flex items-center justify-between text-xs text-ink-soft">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-red shrink-0" />
-                    <span>
-                      Timing:{" "}
-                      <strong className="text-ink">{selectedDoctor.chamberTiming}</strong>
-                    </span>
-                  </div>
-                  {selectedDoctor.fee && (
-                    <span className="font-medium text-ink">
-                      Fee: ₹{selectedDoctor.fee}
-                    </span>
-                  )}
-                </div>
-              )}
             </div>
           )}
 

@@ -282,7 +282,6 @@ export function physicianSchema(doctor: Doctor): JsonLdNode {
     address: postalAddress(),
     telephone: toE164(CENTRE_INFO.phones.primary),
     areaServed,
-    ...(doctor.fee ? { priceRange: `₹${doctor.fee}` } : {}),
   };
 }
 

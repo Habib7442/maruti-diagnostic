@@ -10,8 +10,8 @@ import { DAILY_DOCTOR_COUNT, DOCTORS } from "@/data/doctors";
 import { breadcrumbSchema, collectionPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
-const PAGE_TITLE = `Doctors in Silchar — ${DOCTORS.length} Specialists, Chamber Timings & Fees`;
-const PAGE_DESCRIPTION = `Find consulting doctors and OPD chamber timings at ${CENTRE_INFO.name}, Ghungoor (opp. SMCH), Silchar. Specialists across Neurosurgery, Medicine, Gynaecology, ENT, Orthopaedics, Paediatrics, Dermatology and Surgery.`;
+const PAGE_TITLE = `Doctors in Silchar — ${DOCTORS.length} Specialists & Appointments`;
+const PAGE_DESCRIPTION = `Find consulting doctors and book appointments at ${CENTRE_INFO.name}, Ghungoor (opp. SMCH), Silchar. Specialists across Neurosurgery, Medicine, Gynaecology, ENT, Orthopaedics, Paediatrics, Dermatology and Surgery.`;
 
 export const metadata: Metadata = buildMetadata({
   title: PAGE_TITLE,
@@ -71,7 +71,7 @@ export default function DoctorsPage() {
             </h1>
 
             <p className="font-sans text-base sm:text-lg text-ink-soft leading-relaxed">
-              {DAILY_DOCTOR_COUNT} doctors hold a daily chamber and {DOCTORS.length - DAILY_DOCTOR_COUNT} more see patients by appointment at Maruti Diagnostic Centre, Ghungoor, opposite SMCH. See each doctor&apos;s qualifications, chamber timing and fee, and book your visit.
+              {DAILY_DOCTOR_COUNT} doctors hold a daily chamber and {DOCTORS.length - DAILY_DOCTOR_COUNT} more see patients by appointment at Maruti Diagnostic Centre, Ghungoor, opposite SMCH. See each doctor&apos;s qualifications and book your visit.
             </p>
           </header>
 

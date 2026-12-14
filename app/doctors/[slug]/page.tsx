@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  Clock,
   MapPin,
   Award,
   ChevronRight,
@@ -177,13 +176,6 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
 
                 {/* Micro Meta Strip */}
                 <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-ink-soft pt-3 border-t border-line/80">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-ink-soft shrink-0" />
-                    <span className="text-ink font-medium">
-                      {doctor.chamberTiming}
-                    </span>
-                  </div>
-
                   <div className="flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-ink-soft shrink-0" />
                     <span>Maruti Diagnostic, Ghungoor (Opp. SMCH)</span>

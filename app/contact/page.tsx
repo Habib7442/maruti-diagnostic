@@ -186,7 +186,7 @@ export default function ContactPage() {
                     <div className="space-y-1">
                       <CentreHours className="space-y-1" />
                       <p className="text-ink-soft pt-0.5">
-                        Doctor chamber timings vary by specialist. See each doctor&apos;s profile.
+                        Call the front desk to confirm a doctor&apos;s chamber timing.
                       </p>
                     </div>
                   </div>

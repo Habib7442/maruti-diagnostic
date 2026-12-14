@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Clock, Calendar, MapPin, IndianRupee, HelpCircle, CheckCircle2 } from "lucide-react";
+import { Phone, Calendar, MapPin, HelpCircle, CheckCircle2 } from "lucide-react";
 import { Doctor } from "@/data/doctors";
 import { CENTRE_INFO } from "@/data/centre";
 
@@ -28,36 +28,8 @@ export function DoctorAppointmentCard({ doctor }: DoctorAppointmentCardProps) {
         </span>
       </div>
 
-      {/* Consultation Fee */}
-      <div className="py-5 border-b border-line">
-        <span className="text-xs text-ink-soft block mb-1">Consultation fee</span>
-        <div className="flex items-baseline gap-1.5">
-          {doctor.fee ? (
-            <>
-              <div className="flex items-center font-display font-semibold text-3xl text-ink">
-                <IndianRupee className="w-6 h-6 text-ink/70" />
-                <span>{doctor.fee}</span>
-              </div>
-              <span className="text-xs text-ink-soft">per visit</span>
-            </>
-          ) : (
-            <span className="font-display font-medium text-xl text-ink">
-              Enquire at reception
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Timings & Days */}
+      {/* Days & location */}
       <div className="py-5 space-y-4 border-b border-line text-sm">
-        <div className="flex items-start gap-3">
-          <Clock className="w-4 h-4 text-red shrink-0 mt-0.5" />
-          <div>
-            <span className="text-xs text-ink-soft block font-medium">Chamber timing</span>
-            <span className="font-semibold text-ink">{doctor.chamberTiming}</span>
-          </div>
-        </div>
-
         <div className="flex items-start gap-3">
           <Calendar className="w-4 h-4 text-red shrink-0 mt-0.5" />
           <div>

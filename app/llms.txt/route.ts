@@ -25,8 +25,7 @@ export function GET() {
     "",
     "## Doctors",
     ...DOCTORS.map((d) => {
-      const when =
-        d.type === "daily" ? `chamber ${d.chamberTiming}` : "by appointment";
+      const when = d.type === "daily" ? "daily chamber" : "by appointment";
       return `- [${d.name}](${absoluteUrl(`/doctors/${d.slug}`)}): ${d.specialty}, ${when}`;
     }),
     "",

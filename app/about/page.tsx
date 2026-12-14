@@ -337,7 +337,7 @@ export default function AboutPage() {
                 Chambers for doctors from across Silchar
               </h2>
               <p className="text-sm text-ink-soft leading-relaxed">
-                Consult with specialists across Neurosurgery, General Medicine, Gynaecology, ENT, Orthopaedics, Paediatrics, Dermatology, Laparoscopic Surgery, and Psychiatry. View individual chamber timings, fees, and consultation schedules.
+                Consult with specialists across Neurosurgery, General Medicine, Gynaecology, ENT, Orthopaedics, Paediatrics, Dermatology, Laparoscopic Surgery, and Psychiatry. View each doctor&apos;s profile and qualifications.
               </p>
             </div>
 

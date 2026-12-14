@@ -1,3 +1,5 @@
+import { DOCTORS } from "@/data/doctors";
+
 export interface CentreInfo {
   name: string;
   legalName: string;
@@ -102,7 +104,7 @@ export const CENTRE_INFO: CentreInfo = {
     aggregateRating: false,
   },
   stats: {
-    specialistsCount: 16,
+    specialistsCount: DOCTORS.length,
     googleRating: 5.0,
     googleReviewsCount: 48,
     yearsOfTrust: 8,

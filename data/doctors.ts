@@ -12,8 +12,8 @@ export type MedicalDepartment =
 /**
  * Source of truth: the centre owner's daily chamber board, the "Our Associated Doctor"
  * banner, and the doctors' own prescription pads (received 2026-10-03).
- * Timings and fees exist only for daily chamber doctors; associated doctors see
- * patients by appointment until the owner supplies their schedule.
+ * Chamber timings and fees are intentionally not published; patients call the centre.
+ * Daily chamber doctors are marked type "daily", associated doctors "visiting".
  */
 export interface Doctor {
   id: string;
@@ -22,8 +22,6 @@ export interface Doctor {
   specialty: string;
   department: MedicalDepartment;
   qualifications: string[];
-  chamberTiming: string;
-  fee: number | null;
   type: "daily" | "visiting";
   bio: string;
   conditionsTreated: string[];
@@ -46,10 +44,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Consultant Neuro-Psychiatrist",
     department: "Psychiatry",
     qualifications: ["MBBS", "MD (SMC&H)"],
-    chamberTiming: "3:00 PM - 4:00 PM",
-    fee: 600,
     type: "daily",
-    bio: "Dr. Surajit Kr. Sen (MBBS, MD) is a Consultant Neuro-Psychiatrist with a daily chamber from 3:00 PM to 4:00 PM at Maruti Diagnostic Centre, SMCH Point, Ghungoor, opposite SMCH, Silchar. He sees adults with mental health and neuropsychiatric concerns such as depression, anxiety, sleep problems and memory complaints.",
+    bio: "Dr. Surajit Kr. Sen (MBBS, MD) is a Consultant Neuro-Psychiatrist with a daily chamber at Maruti Diagnostic Centre, SMCH Point, Ghungoor, opposite SMCH, Silchar. He sees adults with mental health and neuropsychiatric concerns such as depression, anxiety, sleep problems and memory complaints.",
     conditionsTreated: [
       "Depression and mood disorders",
       "Anxiety and panic attacks",
@@ -68,10 +64,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Physician (Medicine)",
     department: "Medicine",
     qualifications: ["MBBS", "MD (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Rajsekhar Chakraborty (MBBS, MD, Medicine) is a physician with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees adults for general medical problems including fever, diabetes, blood pressure and thyroid conditions.",
+    bio: "Dr. Rajsekhar Chakraborty (MBBS, MD, Medicine) is a physician with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees adults for general medical problems including fever, diabetes, blood pressure and thyroid conditions.",
     conditionsTreated: [
       "Diabetes",
       "High blood pressure",
@@ -88,10 +82,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Gynaecologist",
     department: "Gynaecology",
     qualifications: ["MBBS", "MS (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Rieona Saha (MBBS, MS) is a gynaecologist with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. She sees women for pregnancy care, period problems, PCOS and other gynaecological concerns.",
+    bio: "Dr. Rieona Saha (MBBS, MS) is a gynaecologist with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. She sees women for pregnancy care, period problems, PCOS and other gynaecological concerns.",
     conditionsTreated: [
       "Pregnancy check-ups",
       "PCOS and PCOD",
@@ -108,10 +100,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "ENT Specialist",
     department: "ENT",
     qualifications: ["MBBS", "MS (ENT) (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Saleha Choudhury (MBBS, MS ENT) is an ear, nose and throat specialist with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. She sees patients of all ages for ear, nose, sinus and throat problems.",
+    bio: "Dr. Saleha Choudhury (MBBS, MS ENT) is an ear, nose and throat specialist with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. She sees patients of all ages for ear, nose, sinus and throat problems.",
     conditionsTreated: [
       "Ear pain, discharge and hearing loss",
       "Sinusitis and blocked nose",
@@ -128,10 +118,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Laparoscopic Surgeon",
     department: "Surgery",
     qualifications: ["MBBS", "MS (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Bashab Bijoy Roy (MBBS, MS) is a surgeon trained in laparoscopic surgery, with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees patients for surgical opinions on gallstones, hernia, piles and other abdominal conditions.",
+    bio: "Dr. Bashab Bijoy Roy (MBBS, MS) is a surgeon trained in laparoscopic surgery, with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees patients for surgical opinions on gallstones, hernia, piles and other abdominal conditions.",
     conditionsTreated: [
       "Gallbladder stones",
       "Hernia",
@@ -148,10 +136,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Consultant Physician",
     department: "Medicine",
     qualifications: ["MBBS", "MD (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Sourav Nath (MBBS, MD) is a Consultant Physician with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees adults for diabetes, blood pressure, stomach complaints, fevers and routine health check-ups.",
+    bio: "Dr. Sourav Nath (MBBS, MD) is a Consultant Physician with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees adults for diabetes, blood pressure, stomach complaints, fevers and routine health check-ups.",
     conditionsTreated: [
       "Diabetes",
       "High blood pressure",
@@ -168,10 +154,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Orthopaedic Specialist",
     department: "Orthopaedics",
     qualifications: ["MBBS", "MS (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. N. Hrangchal (MBBS, MS, Orthopaedics) is an orthopaedic specialist with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees patients for bone, joint and back problems, fractures and sports injuries.",
+    bio: "Dr. N. Hrangchal (MBBS, MS, Orthopaedics) is an orthopaedic specialist with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees patients for bone, joint and back problems, fractures and sports injuries.",
     conditionsTreated: [
       "Knee and joint pain",
       "Fractures and injuries",
@@ -188,10 +172,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Paediatrician",
     department: "Paediatrics",
     qualifications: ["DCH", "MD (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Sujit Nath Choudhury (DCH, MD) is a paediatrician (child specialist) with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees newborns, infants and children for illness, growth and vaccination advice.",
+    bio: "Dr. Sujit Nath Choudhury (DCH, MD) is a paediatrician (child specialist) with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees newborns, infants and children for illness, growth and vaccination advice.",
     conditionsTreated: [
       "Fever and common childhood illness",
       "Newborn and infant check-ups",
@@ -208,10 +190,8 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "ENT Specialist",
     department: "ENT",
     qualifications: ["MBBS", "MS (SMC&H)"],
-    chamberTiming: "4:00 PM - 5:00 PM",
-    fee: 500,
     type: "daily",
-    bio: "Dr. Fakrul Islam Mozumder (MBBS, MS, ENT) is an ear, nose and throat specialist with a daily chamber from 4:00 PM to 5:00 PM at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees patients for ear infections, blocked nose, tonsils and voice problems.",
+    bio: "Dr. Fakrul Islam Mozumder (MBBS, MS, ENT) is an ear, nose and throat specialist with a daily chamber at Maruti Diagnostic Centre, Ghungoor, opposite SMCH, Silchar. He sees patients for ear infections, blocked nose, tonsils and voice problems.",
     conditionsTreated: [
       "Ear infections and ear pain",
       "Blocked nose and sinusitis",
@@ -235,8 +215,6 @@ const DOCTOR_RECORDS: Doctor[] = [
       "MCh (Neurosurgery)",
       "Fellowship in Endoscopic Brain & Spine Surgery",
     ],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Sridham Sutradhar (MBBS, MS, MCh Neurosurgery) is a Consultant Neurosurgeon who holds his chamber at Maruti Diagnostic Centre, SMCH Point, Ghungoor, Silchar. He has a fellowship in endoscopic brain and spine surgery and sees patients for spine, brain and nerve problems.",
     conditionsTreated: [
@@ -259,8 +237,6 @@ const DOCTOR_RECORDS: Doctor[] = [
       "MD (Dermatology, Venereology & Leprosy)",
       "Fellowship in Cosmetology and Facial Aesthetics",
     ],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Shromona Kar (MBBS, MD Dermatology, Venereology & Leprosy) is a dermatologist who holds her chamber at Maruti Diagnostic Centre, SMCH Point, Ghungoor, Silchar. She is faculty at Silchar Medical College, has a fellowship in cosmetology and facial aesthetics, and sees patients for skin, hair and nail problems.",
     conditionsTreated: [
@@ -279,8 +255,6 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Consultant Medicine & Diabetes",
     department: "Medicine",
     qualifications: ["MBBS", "MD", "PGDCC (Certified by RCP, UK)", "PGCDM"],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Ayan Purkayastha (MBBS, MD, PGDCC, PGCDM) is a consultant in medicine and diabetes associated with Maruti Diagnostic Centre, Ghungoor, Silchar. His PGDCC is certified by the Royal College of Physicians, UK. He sees patients by appointment for diabetes, blood pressure and cholesterol.",
     conditionsTreated: [
@@ -300,8 +274,6 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "General & Laparoscopic Surgeon",
     department: "Surgery",
     qualifications: ["MBBS", "MS", "FMAS", "EFIAGES"],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Sauradeep Sarkar (MBBS, MS, FMAS, EFIAGES) is a general and laparoscopic surgeon at SMCH and an associated doctor at Maruti Diagnostic Centre, Ghungoor, Silchar. A gold medalist who trained at IPGMER/SSKM Hospital, Kolkata, he sees patients by appointment for hernia, gallbladder and other surgical problems.",
     conditionsTreated: [
@@ -321,8 +293,6 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "ENT Surgeon",
     department: "ENT",
     qualifications: ["MBBS", "MS (ENT, Gold Medalist)"],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Bagdatta Paul (MBBS, MS ENT, gold medalist) is an ear, nose and throat surgeon associated with Maruti Diagnostic Centre, Ghungoor, Silchar. Patients see Dr. Paul by appointment for long-standing ear disease, nasal blockage and throat problems.",
     conditionsTreated: [
@@ -349,8 +319,6 @@ const DOCTOR_RECORDS: Doctor[] = [
       "D.Diab",
       "MO (Critical Care)",
     ],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Siddhartha K. Dutta (MBBS, DTM&H UK, PG.DFM CMC Vellore, FICM, D.Diab) practises medicine and gastroenterology in the Department of Medicine, SMCH, and is an associated doctor at Maruti Diagnostic Centre, Ghungoor, Silchar. He sees patients by appointment for stomach, liver and general medical problems.",
     conditionsTreated: [
@@ -370,8 +338,6 @@ const DOCTOR_RECORDS: Doctor[] = [
     specialty: "Paediatrician",
     department: "Paediatrics",
     qualifications: ["MBBS", "MD (Paediatrics)"],
-    chamberTiming: "By appointment",
-    fee: null,
     type: "visiting",
     bio: "Dr. Mina Mazumder (MBBS, MD Paediatrics) is a paediatrician from Silchar Medical College & Hospital and an associated doctor at Maruti Diagnostic Centre, Ghungoor, Silchar. She sees infants and children by appointment for illness, feeding and growth concerns.",
     conditionsTreated: [
@@ -381,6 +347,24 @@ const DOCTOR_RECORDS: Doctor[] = [
       "Growth and development checks",
     ],
     displayOrder: 5,
+  },
+  // --- Prescription pad (received 2026-12-14); reg. AMC 23814 ---
+  {
+    id: "dr-annesha-roy",
+    name: "Dr. Annesha Roy",
+    slug: "dr-annesha-roy-gynaecologist-silchar",
+    specialty: "Obstetrician & Gynaecologist",
+    department: "Gynaecology",
+    qualifications: ["MBBS", "MS (Obstetrics & Gynaecology)"],
+    type: "visiting",
+    bio: "Dr. Annesha Roy (MBBS, MS Obstetrics & Gynaecology) is an obstetrician and gynaecologist from Silchar Medical College & Hospital who holds a chamber at Maruti Diagnostic Centre, SMC Point, Ghungoor, opposite SMCH, Silchar. Women consult Dr. Roy for antenatal care through pregnancy, including high-risk pregnancies, and for gynaecological problems.",
+    conditionsTreated: [
+      "Antenatal care and pregnancy check-ups",
+      "Normal and high-risk pregnancy",
+      "Gynaecological problems",
+      "Women's health and wellness",
+    ],
+    displayOrder: 17,
   },
 ];
 

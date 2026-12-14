@@ -35,7 +35,7 @@ export function DoctorPreviewSection() {
             </h2>
 
             <p className="font-sans text-base sm:text-lg text-ink-soft leading-relaxed">
-              Doctors who hold their chamber at our centre opposite SMCH. Check chamber timings and fees, or book an appointment.
+              Doctors who hold their chamber at our centre opposite SMCH. See each doctor&apos;s profile, or book an appointment.
             </p>
           </div>
 

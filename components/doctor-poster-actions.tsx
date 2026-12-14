@@ -12,7 +12,7 @@ interface DoctorPosterActionsProps {
 export function DoctorPosterActions({ doctor, posterUrl }: DoctorPosterActionsProps) {
   const pageUrl = absoluteUrl(`/doctors/${doctor.slug}`);
   const shareText = encodeURIComponent(
-    `${doctor.name}, ${doctor.specialty}, sees patients at Maruti Diagnostic Centre, Ghungoor (opp. SMCH), Silchar. Timings and booking: ${pageUrl}`
+    `${doctor.name}, ${doctor.specialty}, sees patients at Maruti Diagnostic Centre, Ghungoor (opp. SMCH), Silchar. Profile and booking: ${pageUrl}`
   );
 
   return (

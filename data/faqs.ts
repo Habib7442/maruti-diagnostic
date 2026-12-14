@@ -70,8 +70,8 @@ export function getDoctorFaqs(doctor: Doctor): Faq[] {
 
   if (doctor.type === "daily") {
     faqs.push({
-      question: `What are ${doctor.name}'s chamber timings in Silchar?`,
-      answer: `${doctor.name} has a daily chamber from ${doctor.chamberTiming} at ${CENTRE}, Ghungoor, opposite SMCH. Call ${phones.displayPrimary} to confirm the day before you visit.`,
+      question: `When does ${doctor.name} see patients in Silchar?`,
+      answer: `${doctor.name} has a daily chamber at ${CENTRE}, Ghungoor, opposite SMCH. Call ${phones.displayPrimary} for today's timing before you visit.`,
     });
   } else {
     faqs.push({
@@ -84,13 +84,6 @@ export function getDoctorFaqs(doctor: Doctor): Faq[] {
     question: `Where does ${doctor.name} consult in Silchar?`,
     answer: WHERE,
   });
-
-  if (doctor.fee) {
-    faqs.push({
-      question: `What is ${doctor.name}'s consultation fee?`,
-      answer: `The consultation fee is ₹${doctor.fee}. Please confirm at reception before your visit.`,
-    });
-  }
 
   faqs.push({
     question: `How do I book an appointment with ${doctor.name}?`,

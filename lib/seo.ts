@@ -8,7 +8,7 @@ import {
 import type { MedicalTest } from "@/data/tests";
 
 /** Live site. Drives canonicals, Open Graph, sitemap, robots, JSON-LD and llms.txt. Override with NEXT_PUBLIC_SITE_URL. */
-const FALLBACK_SITE_URL = "https://marutidiagnostic.vercel.app";
+const FALLBACK_SITE_URL = "https://www.marutidiagnostic.in";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || FALLBACK_SITE_URL
@@ -20,7 +20,7 @@ export function absoluteUrl(path = "/"): string {
 }
 
 /** Bump when content in data/*.ts changes; drives sitemap lastModified (must not be "now" on every build). */
-export const CONTENT_UPDATED = "2026-10-03";
+export const CONTENT_UPDATED = "2026-12-14";
 
 export const SEO = {
   siteName: CENTRE_INFO.name,
@@ -119,13 +119,12 @@ function truncate(text: string, max: number): string {
 }
 
 export function doctorMetadata(doctor: Doctor): Metadata {
-  const timing =
+  const availability =
     doctor.type === "daily"
-      ? `Chamber ${doctor.chamberTiming}`
+      ? "Daily chamber"
       : "Associated doctor, by appointment";
-  const fee = doctor.fee ? `, fee ₹${doctor.fee}` : "";
   const description = truncate(
-    `${doctor.name}, ${doctor.specialty}, consults at ${CENTRE_INFO.name}, Ghungoor, opposite SMCH, Silchar. ${timing}${fee}. Call ${CENTRE_INFO.phones.primary}.`,
+    `${doctor.name}, ${doctor.specialty}, consults at ${CENTRE_INFO.name}, Ghungoor, opposite SMCH, Silchar. ${availability}. Call ${CENTRE_INFO.phones.primary}.`,
     158
   );
 
